@@ -4,9 +4,9 @@ export const EXPERIENCE_YEARS = "3+";
 
 export const site = {
   meta: {
-    title: "Ahmed Badr Shaaban — Frontend Engineer, Angular",
+    title: "Ahmed Badr Shaaban — Frontend Engineer & Angular Developer",
     description:
-      "Ahmed Badr Shaaban builds Angular interfaces for products that carry real data: commerce, trading, billing and compliance.",
+      "Ahmed Badr Shaaban is a frontend developer and software engineer in Cairo, building Angular interfaces for products that carry real data: commerce, trading, billing and compliance.",
   },
   nav: [
     { label: "Selected work", href: "#work" },
@@ -17,7 +17,7 @@ export const site = {
   hero: {
     eyebrow: "Frontend engineer · Angular · Cairo, Egypt",
     lines: ["Building better", "digital spaces"],
-    sub: "I build Angular interfaces for products that carry real data: commerce, trading, billing and compliance. Clear structure, honest motion, nothing decorative for its own sake.",
+    sub: "I'm Ahmed, a web developer and frontend engineer in Cairo. I build Angular interfaces for products that carry real data: commerce, trading, billing and compliance. Clear structure, honest motion, nothing decorative for its own sake.",
     note: "I build Angular interfaces for products that carry real data: commerce, trading, billing and compliance.",
     primary: { label: "See selected work", href: "#work" },
     secondary: { label: "Download CV", href: "/Ahmed_Badr_Shaaban.pdf" },
@@ -279,3 +279,14 @@ export const content = {
     footerLocation: "Cairo, Egypt",
   },
 } as const;
+
+// Widened shape of the site copy, so a second language can satisfy the same structure.
+type DeepWiden<T> = T extends string
+  ? string
+  : T extends number
+    ? number
+    : T extends readonly (infer U)[]
+      ? readonly DeepWiden<U>[]
+      : { -readonly [K in keyof T]: DeepWiden<T[K]> };
+
+export type SiteCopy = DeepWiden<typeof site>;

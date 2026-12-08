@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { site } from "../content";
-import { MUSIC_CREDIT, SoundControl } from "../sound";
+import { site } from "../../content";
+import { MUSIC_CREDIT, SoundControl } from "../../sound";
 
 const TOPICS = ["A new product", "Redesign or rebuild", "Angular team help", "A full-time role", "Something else"];
 

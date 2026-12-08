@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { site } from "./content";
+import { site, type SiteCopy } from "./content";
 import { initScenes } from "./scenes";
 import { mountArt } from "./art";
 import Study from "./studies";
@@ -9,7 +9,45 @@ import Link from "next/link";
 import { SoundControl, useSound } from "./sound";
 import { ThemeControl } from "./theme";
 
-export default function Portfolio() {
+type Labels = {
+  backToTop: string;
+  nav: string;
+  contact: string;
+  gallery: string;
+  prev: string;
+  next: string;
+  parts: string;
+  linkedinTpl: string;
+};
+
+const enLabels: Labels = {
+  backToTop: "Ahmed Badr Shaaban, back to top",
+  nav: "Main",
+  contact: "Contact Ahmed",
+  gallery: "Selected work gallery. Use left and right arrow keys, drag, or the arrow buttons.",
+  prev: "Previous project",
+  next: "Next project",
+  parts: "The parts that never make it into a screenshot",
+  linkedinTpl: "{place} on LinkedIn, opens in a new tab",
+};
+
+type Props = {
+  copy?: SiteCopy;
+  labels?: Labels;
+  contactHref?: string;
+  altHref?: string;
+  altLabel?: string;
+  altLang?: string;
+};
+
+export default function Portfolio({
+  copy = site,
+  labels = enLabels,
+  contactHref = "/contact",
+  altHref = "/ar/",
+  altLabel = "العربية",
+  altLang = "ar",
+}: Props = {}) {
   const root = useRef<HTMLDivElement>(null);
   const { start } = useSound();
 
@@ -24,16 +62,16 @@ export default function Portfolio() {
     };
   }, []);
 
-  const h = site.hero;
-  const c = site.cover;
-  const a = site.approach;
-  const p = site.philosophy;
-  const w = site.work;
-  const st = site.statement;
-  const ex = site.experience;
-  const sk = site.skills;
-  const fa = site.facts;
-  const cl = site.closing;
+  const h = copy.hero;
+  const c = copy.cover;
+  const a = copy.approach;
+  const p = copy.philosophy;
+  const w = copy.work;
+  const st = copy.statement;
+  const ex = copy.experience;
+  const sk = copy.skills;
+  const fa = copy.facts;
+  const cl = copy.closing;
 
   return (
     <div ref={root}>
@@ -45,22 +83,25 @@ export default function Portfolio() {
       </div>
 
       <header className="topbar">
-        <a className="mark" href="#top" aria-label="Ahmed Badr Shaaban, back to top">
+        <a className="mark" href="#top" aria-label={labels.backToTop}>
           AB<span>.</span>
         </a>
-        <nav className="nav" aria-label="Main">
-          {site.nav.map((item) => (
+        <nav className="nav" aria-label={labels.nav}>
+          {copy.nav.map((item) => (
             <a key={item.href} href={item.href}>{item.label}</a>
           ))}
-          <Link className="nav-cta" href="/contact" onClick={start}>
-            {site.navCta.label} <i>↗</i>
+          <Link className="nav-cta" href={contactHref} onClick={start}>
+            {copy.navCta.label} <i>↗</i>
           </Link>
         </nav>
+        <Link className="lang" href={altHref} hrefLang={altLang} lang={altLang} onClick={start}>
+          {altLabel}
+        </Link>
         <SoundControl />
         <ThemeControl />
       </header>
 
-      <Link className="fab" href="/contact" onClick={start} aria-label="Contact Ahmed" title="Contact Ahmed">
+      <Link className="fab" href={contactHref} onClick={start} aria-label={labels.contact} title={labels.contact}>
         <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
           <rect x="3" y="5.5" width="18" height="13" rx="2.5" fill="none" stroke="currentColor" strokeWidth="1.9" />
           <path d="m4 7.5 8 6 8-6" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
@@ -218,11 +259,11 @@ export default function Portfolio() {
               <p className="work-aside">{w.aside}</p>
             </div>
 
-            <div className="work-gallery" id="workGallery" tabIndex={0} role="region" aria-label="Selected work gallery. Use left and right arrow keys, drag, or the arrow buttons.">
-              <button type="button" id="workPrev" className="nav-btn nav-prev" aria-label="Previous project" disabled>
+            <div className="work-gallery" id="workGallery" tabIndex={0} role="region" aria-label={labels.gallery}>
+              <button type="button" id="workPrev" className="nav-btn nav-prev" aria-label={labels.prev} disabled>
                 <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
               </button>
-              <button type="button" id="workNext" className="nav-btn nav-next" aria-label="Next project">
+              <button type="button" id="workNext" className="nav-btn nav-next" aria-label={labels.next}>
                 <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
               </button>
             <div className="work-track" id="workTrack">
@@ -255,7 +296,7 @@ export default function Portfolio() {
         <section className="statement" data-chapter="05" data-bg="paper" data-rail="Statement">
           <p className="eyebrow">{st.eyebrow}</p>
           <p className="statement-text" id="statementText">{st.text}</p>
-          <ol className="statement-parts" aria-label="The parts that never make it into a screenshot">
+          <ol className="statement-parts" aria-label={labels.parts}>
             {["State", "Loading", "Errors", "Empty cases", "Keyboard paths", "The 99th row"].map((t, i) => (
               <li key={t}><span>0{i + 1}</span>{t}</li>
             ))}
@@ -278,7 +319,7 @@ export default function Portfolio() {
                     href={row.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={`${row.place} on LinkedIn, opens in a new tab`}
+                    aria-label={labels.linkedinTpl.replace("{place}", row.place)}
                   >
                     {row.place}
                     <i aria-hidden="true">↗</i>

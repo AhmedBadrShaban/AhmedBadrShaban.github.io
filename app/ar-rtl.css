@@ -1,0 +1,73 @@
+/* ============================================================
+   Arabic / RTL layer.
+   Everything here is scoped to html[dir="rtl"], so the English
+   build renders exactly as before.
+   ============================================================ */
+
+@font-face{font-family:Tajawal;src:url('/fonts/Tajawal-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:Tajawal;src:url('/fonts/Tajawal-500.woff2') format('woff2');font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:Tajawal;src:url('/fonts/Tajawal-700.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:Tajawal;src:url('/fonts/Tajawal-900.woff2') format('woff2');font-weight:900;font-style:normal;font-display:swap}
+
+html[dir="rtl"]{direction:rtl}
+html[dir="rtl"] body{
+  font-family:Tajawal,Satoshi,"Helvetica Neue",Arial,sans-serif;
+  text-align:right;
+}
+/* Arabic joins its letters, so any tracking breaks the script. Reset it inside RTL. */
+html[dir="rtl"] *{letter-spacing:normal!important}
+/* Arabic sits lower on the line than Satoshi: give the display type room. */
+html[dir="rtl"] .hero-title{font-size:clamp(40px,6.2vw,92px);line-height:1.16}
+html[dir="rtl"] .note-title{line-height:1.16}
+html[dir="rtl"] .cover-title,
+html[dir="rtl"] .phil-title,
+html[dir="rtl"] .work-title,
+html[dir="rtl"] .closing-title,
+html[dir="rtl"] .approach-line{line-height:1.18}
+
+/* fixed chrome mirrors */
+html[dir="rtl"] .rail{left:auto;right:2.2vw}
+html[dir="rtl"] .fab{left:auto;right:16px}
+html[dir="rtl"] .acw-root{right:auto;left:24px}
+
+/* header */
+html[dir="rtl"] .nav{margin-left:0;margin-right:auto}
+html[dir="rtl"] .nav-cta i{display:inline-block;transform:scaleX(-1)}
+
+/* hero: disc keeps its size, the copy column takes the other side */
+html[dir="rtl"] .hero-figure{right:auto;left:var(--pad)}
+html[dir="rtl"] .hero-note{left:calc(var(--pad) + var(--disc) + var(--hero-gap));right:var(--pad);align-items:flex-end;text-align:right}
+html[dir="rtl"] .hero-copy{margin-right:0}
+
+/* sections */
+html[dir="rtl"] .cover-disc{right:auto;left:-14vw}
+html[dir="rtl"] .phil-ring{right:auto;left:-40vw}
+html[dir="rtl"] .work-aside{text-align:left}
+html[dir="rtl"] .work-card-index{left:auto;right:18px}
+html[dir="rtl"] .row-place{text-align:left}
+html[dir="rtl"] .row-place-link i{margin-left:0;margin-right:.3em;display:inline-block;transform:scaleX(-1)}
+html[dir="rtl"] .skill-line,
+html[dir="rtl"] .fact-line{transform-origin:right}
+html[dir="rtl"] .statement-text .w{margin-right:0;margin-left:.24em}
+html[dir="rtl"] .footer-meta{padding-left:0;padding-right:6vw}
+html[dir="rtl"] .nav-prev{left:auto;right:clamp(10px,2vw,28px)}
+html[dir="rtl"] .nav-next{right:auto;left:clamp(10px,2vw,28px)}
+
+/* numerals and latin runs stay latin and left-to-right */
+html[dir="rtl"] .rail-num,
+html[dir="rtl"] .work-card-index,
+html[dir="rtl"] .cover-col-n,
+html[dir="rtl"] .lang{font-family:Satoshi,"Helvetica Neue",Arial,sans-serif;direction:ltr;unicode-bidi:isolate}
+
+@media (max-width:900px){
+  html[dir="rtl"] .hero-figure{right:auto;left:auto}
+  html[dir="rtl"] .hero-note{left:auto;right:auto;align-items:flex-start;text-align:right}
+  html[dir="rtl"] .work-aside{text-align:right}
+  html[dir="rtl"] .row-place{text-align:right}
+}
+
+/* narrow screens: the Arabic header needs the room the three text links take */
+@media (max-width:640px){
+  html[dir="rtl"] .nav a:not(.nav-cta){display:none}
+  html[dir="rtl"] .nav-cta{white-space:nowrap}
+}

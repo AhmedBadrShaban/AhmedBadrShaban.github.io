@@ -963,3 +963,20 @@ html[data-theme="dark"] .theme-btn .ico-sun{display:none}
 @media (max-width:520px){
   html .acw-panel{bottom:calc(152px + env(safe-area-inset-bottom,0px));max-height:calc(100dvh - 208px)}
 }
+
+/* ---------- language switch ---------- */
+.lang{
+  font-size:12px;font-weight:600;color:var(--muted);
+  padding:6px 10px;border:1px solid var(--line);border-radius:999px;
+  transition:color .25s var(--ease),border-color .25s var(--ease),opacity .25s var(--ease);
+  white-space:nowrap;
+}
+.lang:hover{color:var(--ink);border-color:var(--ink)}
+.lang:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+html[data-bg="dark"] .lang{color:rgba(241,240,234,.72);border-color:var(--line-dark)}
+html[data-bg="dark"] .lang:hover{color:var(--on-dark);border-color:var(--on-dark)}
+
+@media (max-width:640px){
+  .lang{padding:4px 8px;font-size:11px}
+  .nav{gap:14px}
+}
