@@ -711,10 +711,16 @@ export function initScenes(root: HTMLElement) {
       const at = 0.2 + i * 0.14;
       const target = num.getAttribute("data-count");
       if (target) {
+        // The markup already holds the exact string a crawler reads ("3+"). Count up the
+        // number, keep whatever follows it, and land on the markup string itself, so the
+        // animated value and the final value cannot drift apart.
+        const final = b.textContent || "";
+        const suffix = final.trim().replace(/^[0-9]+/, "");
         const o = { v: 0 };
-        b.textContent = "0";
+        b.textContent = "0" + suffix;
         ftl.to(o, { v: Number(target), duration: 1.3, ease: "power2.out",
-          onUpdate: () => { b.textContent = String(Math.round(o.v)); } }, at);
+          onUpdate: () => { b.textContent = String(Math.round(o.v)) + suffix; },
+          onComplete: () => { b.textContent = final; } }, at);
       } else {
         gsap.set(b, { yPercent: 105, clipPath: "inset(0 100% 0 0)" });
         ftl.to(b, { yPercent: 0, clipPath: "inset(0 0% 0 0)", duration: 1.0, ease: E.dive }, at);
