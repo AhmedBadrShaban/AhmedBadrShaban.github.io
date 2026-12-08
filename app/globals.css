@@ -386,14 +386,25 @@ html[data-bg="dark"] .rail-word{color:rgba(241,240,234,.6)}
   border-radius:50% 50% 0 0/9vh 9vh 0 0;margin-top:-2vh;
   padding:16vh var(--pad) 0;overflow:hidden;
 }
-.closing-inner{display:grid;gap:34px;padding-bottom:14vh}
+.closing-inner{display:grid;gap:0;padding-bottom:16vh}
+.closing-title{margin-top:18px}
+.closing-actions{margin-top:clamp(34px,5.5vh,72px)}
 .closing-title{font-size:clamp(36px,5.6vw,88px);font-weight:900;line-height:.94;letter-spacing:-.045em;max-width:20ch}
-.closing-actions{display:flex;align-items:center;gap:34px;margin-top:6px}
-.closing-links{display:flex;gap:28px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:rgba(241,240,234,.6);margin-top:8px}
-.closing-links a:hover{color:var(--on-dark)}
-.footer-reveal{padding-top:8vh;border-top:1px solid var(--line-dark)}
+.closing-actions{display:flex;align-items:center;gap:34px}
+/* the chapter is dark in both themes, so its primary action keeps the light-on-dark pairing */
+html[data-theme="dark"] .closing .magnetic.light{background:var(--on-dark);color:var(--ink-fixed)}
+/* the quiet second row: one icon per platform, all the same weight, well under the primary action */
+.closing-links{display:flex;flex-wrap:wrap;align-items:center;gap:14px 34px;list-style:none;margin:clamp(32px,5.5vh,60px) 0 0;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:rgba(241,240,234,.6)}
+.closing-links li{display:flex}
+.closing-links a{display:inline-flex;align-items:center;gap:9px;color:inherit;text-decoration:none;transition:color .25s var(--ease)}
+.closing-links svg{width:15px;height:15px;flex:none;fill:currentColor;opacity:.85;transition:opacity .25s var(--ease)}
+.closing-links a:hover,.closing-links a:focus-visible{color:var(--on-dark)}
+.closing-links a:hover svg,.closing-links a:focus-visible svg{opacity:1}
+.closing-links a:focus-visible{outline:2px solid var(--orange);outline-offset:4px;border-radius:2px}
+.footer-reveal{padding-top:11vh;border-top:1px solid var(--line-dark)}
 .footer-inner{display:grid;gap:22px}
-.footer-word{font-size:clamp(44px,9.4vw,150px);font-weight:900;letter-spacing:-.055em;line-height:.86}
+/* the name is a signature at the end of the page, not a second headline */
+.footer-word{font-size:clamp(26px,3.2vw,52px);font-weight:900;letter-spacing:-.035em;line-height:1.05}
 .footer-word span{color:var(--orange)}
 .footer-meta{display:flex;justify-content:space-between;gap:20px;padding-left:6vw;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:rgba(241,240,234,.5);padding-bottom:6vh}
 
