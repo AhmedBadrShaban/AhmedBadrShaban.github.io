@@ -160,25 +160,28 @@ html[data-bg="dark"] .rail-word{color:rgba(241,240,234,.6)}
 .hero-art{position:absolute;inset:0;z-index:1;pointer-events:none}
 .hero-field{position:absolute;inset:0;width:100%;height:100%;opacity:.9}
 .sun{
-  /* disc centre sits at 67vw so the disc stays fully in frame at full growth */
-  position:absolute;right:12vw;top:50%;width:42vw;height:42vw;border-radius:50%;
+  /* disc centre sits at 77vw; at full growth it stays clear of the header and the viewport edges */
+  position:absolute;right:6vw;top:50%;width:34vw;height:34vw;border-radius:50%;
   background:var(--orange);transform:translateY(-50%) scale(1);
   will-change:transform;z-index:2;
 }
 .ring{position:absolute;border-radius:50%;border:1px solid rgba(20,20,18,.18);z-index:1}
-.ring-a{right:2vw;top:50%;width:60vw;height:60vw;transform:translateY(-50%)}
-.ring-b{right:12vw;top:50%;width:34vw;height:34vw;transform:translateY(-50%);border-color:rgba(241,240,234,.4)}
+.ring-a{right:-3vw;top:50%;width:52vw;height:52vw;transform:translateY(-50%)}
+.ring-b{right:6vw;top:50%;width:34vw;height:34vw;transform:translateY(-50%);border-color:rgba(241,240,234,.4)}
 /* AB. and the caption stay above the disc */
 .monogram{z-index:3;
-  position:absolute;left:67%;top:50%;transform:translate(-50%,-50%);
+  position:absolute;left:77%;top:50%;transform:translate(-50%,-50%);
   font-size:9vw;font-weight:900;letter-spacing:-.06em;color:var(--ink);line-height:1;
 }
 .monogram span{color:var(--on-dark)}
 .art-note{
-  position:absolute;left:40vw;bottom:14vh;text-align:left;z-index:3;
-  display:flex;flex-direction:column;gap:6px;
+  /* sits just left of the disc, level with it, so figure and copy read as one block */
+  position:absolute;right:47vw;top:50%;transform:translateY(-50%);text-align:left;z-index:3;opacity:0;
+  display:flex;flex-direction:column;gap:8px;width:26vw;max-width:380px;
 }
-.art-note span{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:rgba(20,20,18,.7)}
+.art-note .note-eyebrow{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.art-note .note-line{margin:0;font-size:15px;line-height:1.45;font-weight:500;color:var(--ink)}
+.art-note .note-focus{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:rgba(20,20,18,.7);margin-top:6px}
 .art-note strong{font-size:13px;font-weight:700;line-height:1.35}
 .arc-text{
   position:absolute;left:50%;bottom:1vh;transform:translateX(-50%);
@@ -897,3 +900,7 @@ html[data-theme="dark"][data-bg="orange"] .rail-word{color:var(--ink-fixed)}
 .theme-btn .ico-moon{display:none}
 html[data-theme="dark"] .theme-btn .ico-moon{display:block}
 html[data-theme="dark"] .theme-btn .ico-sun{display:none}
+
+/* header items that sit over the orange disc switch to ink for as long as they overlap it */
+.nav a.on-disc,.sound.on-disc,.theme.on-disc{color:var(--ink-fixed)}
+.nav a.nav-cta.on-disc{color:var(--ink-fixed)!important}

@@ -18,6 +18,7 @@ export const site = {
     eyebrow: "Frontend engineer · Angular · Cairo, Egypt",
     lines: ["Building better", "digital spaces"],
     sub: "I build Angular interfaces for products that carry real data: commerce, trading, billing and compliance. Clear structure, honest motion, nothing decorative for its own sake.",
+    note: "I build Angular interfaces for products that carry real data: commerce, trading, billing and compliance.",
     primary: { label: "See selected work", href: "#work" },
     secondary: { label: "Download CV", href: "/Ahmed_Badr_Shaaban.pdf" },
     focus: { label: "Focus", lines: ["Clear interfaces", "for complex products"] },

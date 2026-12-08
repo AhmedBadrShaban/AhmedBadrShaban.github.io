@@ -108,7 +108,9 @@ export default function Portfolio() {
               <div className="ring ring-b" />
               <div className="monogram">AB<span>.</span></div>
               <div className="art-note">
-                <span>{h.focus.label}</span>
+                <span className="note-eyebrow">{h.eyebrow}</span>
+                <p className="note-line">{h.note}</p>
+                <span className="note-focus">{h.focus.label}</span>
                 <strong>
                   {h.focus.lines[0]}<br />{h.focus.lines[1]}
                 </strong>

@@ -158,6 +158,7 @@ export function initScenes(root: HTMLElement) {
     const sun = q("#sun");
     const mono = q(".monogram");
     const portrait = q("#portrait");
+    const note = q(".art-note");
     const art = q(".hero-art");
     const sub = q(".hero-sub");
     const acts = q(".hero-actions");
@@ -186,13 +187,33 @@ export function initScenes(root: HTMLElement) {
     tl.to([eyebrow, sub, acts, cue], { opacity: 0, y: -40, duration: 0.5, ease: "power2.in" }, 0)
       .to(heroChars, { yPercent: -70, opacity: 0, duration: 0.7, stagger: 0.012, ease: "power2.in" }, 0.02)
       .to(arcText, { opacity: 0, duration: 0.3 }, 0)
-      .to(sun, { scale: 1.42, duration: 0.75, ease: E.dive }, 0.34)
+      .to(sun, { scale: 1.25, duration: 0.75, ease: E.dive }, 0.34)
       .to(art, { rotate: 0, duration: 1 }, 0.18)
       .to(mono, { scale: 1.3, opacity: 0, duration: 0.34, ease: "power2.in" }, 0.44)
-      .fromTo(portrait, { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.34, ease: "power2.out" }, 0.78);
+      .fromTo(portrait, { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.34, ease: "power2.out" }, 0.78)
+      .fromTo(note, { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 0.78);
 
     // mouse parallax on the art layer
     const px = gsap.quickTo(art, "xPercent", { duration: 0.9, ease: "power3.out" });
+
+    // anything in the header that ends up over the disc takes ink, so orange-on-orange never happens
+    const navEls = qa(".nav a, .sound, .theme");
+    if (sun && navEls.length) {
+      const inkOverDisc = () => {
+        const r = sun.getBoundingClientRect();
+        const cx = r.left + r.width / 2;
+        const cy = r.top + r.height / 2;
+        const rad = r.width / 2;
+        for (const el of navEls) {
+          const b = el.getBoundingClientRect();
+          const inside =
+            b.width > 0 && Math.hypot(b.left + b.width / 2 - cx, b.top + b.height / 2 - cy) < rad - 2;
+          el.classList.toggle("on-disc", inside);
+        }
+      };
+      inkOverDisc();
+      gsap.ticker.add(inkOverDisc);
+    }
     const py = gsap.quickTo(art, "yPercent", { duration: 0.9, ease: "power3.out" });
     const onMove = (e: PointerEvent) => {
       const nx = e.clientX / window.innerWidth - 0.5;
