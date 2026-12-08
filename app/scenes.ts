@@ -169,7 +169,6 @@ export function initScenes(root: HTMLElement) {
   const heroChars = words(heroTitle);
   if (hero && heroStage && pinOk) {
     const sun = q("#sun");
-    const mono = q(".monogram");
     const portrait = q("#portrait");
     const note = q(".hero-note");
     const copy = q(".hero-copy");
@@ -214,10 +213,12 @@ export function initScenes(root: HTMLElement) {
       .to(arcText, { opacity: 0, duration: 0.3 }, 0)
       .to(sun, { scale: 1.06, duration: 0.75, ease: E.dive }, 0.25)
       .to(art, { rotate: 0, duration: 1 }, 0.18)
-      .to(mono, { scale: 1.18, opacity: 0, duration: 0.3, ease: "power2.in" }, 0.34)
       .fromTo(portrait, { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1, duration: 0.4, ease: "power2.out" }, 0.45)
       .fromTo(note, { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 0.72)
-      .to({}, { duration: 0.33 });
+      // the photo is the subject: it arrives with the scroll and leaves with it, in the last
+      // stretch of the pin, so the settled moment keeps its full portrait
+      .to(portrait, { opacity: 0, scale: 1.04, duration: 0.2, ease: "power2.in" }, 1.3)
+      .to({}, { duration: 0.0 });
 
     // mouse parallax on the art layer
     const px = gsap.quickTo(art, "xPercent", { duration: 0.9, ease: "power3.out" });

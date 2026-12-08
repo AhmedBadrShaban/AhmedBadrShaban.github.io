@@ -114,7 +114,6 @@ export default function Portfolio() {
               <div className="ring ring-a" />
               <div className="ring ring-b" />
               <div className="sun" id="sun">
-                <div className="monogram">AB<span>.</span></div>
                 <div className="portrait" id="portrait">
                   <img src="/portrait.webp" alt="" width="900" height="900" decoding="async" />
                 </div>

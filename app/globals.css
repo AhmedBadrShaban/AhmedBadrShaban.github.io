@@ -181,12 +181,6 @@ html[data-bg="dark"] .rail-word{color:rgba(241,240,234,.6)}
 .ring{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;border:1px solid rgba(20,20,18,.16);z-index:1}
 .ring-a{width:var(--ring-out);height:var(--ring-out)}
 .ring-b{width:calc(var(--disc)*1.12);height:calc(var(--disc)*1.12);border-color:rgba(20,20,18,.09)}
-/* AB. holds the disc centre until the portrait arrives */
-.monogram{
-  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;
-  font-size:calc(var(--disc)*.26);font-weight:900;letter-spacing:-.06em;color:var(--ink);line-height:1;
-}
-.monogram span{color:var(--on-dark)}
 /* the second hero's copy: same family, weight and tracking as the opening title,
    sized to its own column so it fills the left side instead of floating in it */
 .hero-note{
@@ -405,7 +399,6 @@ html[data-bg="dark"] .rail-word{color:rgba(241,240,234,.6)}
   .hero-art{opacity:1}
   .hero-field{opacity:.5}
   .hero-stage{--disc:min(62vw,52svh)}
-  .monogram{display:none}
   .hero-sub{font-size:15px;max-width:34ch}
   .hero-actions{gap:16px;flex-wrap:wrap;margin-top:30px}
   .magnetic{padding:15px 24px;font-size:13px}
