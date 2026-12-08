@@ -100,7 +100,7 @@ export const site = {
         date: "Jan 2025 — Present",
         title: "Front End Developer (Angular)",
         text: "Production Angular frontends for e-commerce, trading, enterprise billing and financial compliance. REST, WebSocket and SSE integrations; SSR, analytics, accessible components and CI/CD collaboration.",
-        place: "Financial products",
+        place: "Flagship Fintech",
       },
       {
         date: "Jul 2022 — Sep 2022",
