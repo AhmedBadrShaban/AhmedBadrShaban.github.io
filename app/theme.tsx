@@ -12,7 +12,6 @@ export function ThemeControl() {
     try {
       const saved = localStorage.getItem(KEY);
       if (saved === "dark" || saved === "light") t = saved;
-      else if (window.matchMedia("(prefers-color-scheme: dark)").matches) t = "dark";
     } catch {}
     setTheme(t);
     document.documentElement.dataset.theme = t;
