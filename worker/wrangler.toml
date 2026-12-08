@@ -25,7 +25,7 @@ DAILY_CAP = "150"
 # then paste the returned id here.
 [[kv_namespaces]]
 binding = "RATE_KV"
-id = "REPLACE_WITH_KV_NAMESPACE_ID"
+id = "a617941219004e328244322b5b954d53"
 
 [observability]
 enabled = true
