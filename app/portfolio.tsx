@@ -117,7 +117,7 @@ export default function Portfolio() {
               <div className="ring ring-b" />
               <div className="sun" id="sun">
                 <div className="portrait" id="portrait">
-                  <img src="/portrait.webp" alt="" width="900" height="900" decoding="async" />
+                  <img src="/portrait.webp" alt="Portrait of Ahmed Badr Shaaban" width="900" height="900" decoding="async" />
                 </div>
               </div>
             </div>
