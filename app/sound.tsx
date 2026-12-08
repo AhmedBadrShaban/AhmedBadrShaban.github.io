@@ -16,7 +16,7 @@ const KEY = "ab-sound";
 const SRC = "/audio/background.mp3";
 
 export const MUSIC_CREDIT: { text: string; licence: string; licenceUrl?: string; url?: string } = {
-  text: "The Pharaohs' Golden Parade",
+  text: '"Magroda El Donia El Ghadara" from Fares El Badia (Al-Olya Production)',
   licence: "",
 };
 
