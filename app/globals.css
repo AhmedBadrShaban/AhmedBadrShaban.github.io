@@ -127,6 +127,15 @@ html[data-bg="dark"] .rail-word{color:rgba(241,240,234,.6)}
 /* ---------- 00 hero ---------- */
 .hero{position:relative}
 .hero-stage{
+  /* the portrait moment is one row: copy | gap | disc.
+     --disc is tied to the viewport height as well as the width, so the outer ring
+     stays inside the frame at every desktop width instead of running off the top. */
+  --disc:min(32vw,56vh);
+  --hero-gap:clamp(40px,4.2vw,96px);
+  /* the outer ring is measured from the disc centre to the frame, so it is concentric
+     with the disc and still never crosses the right edge */
+  --frame-gap:clamp(20px,2vw,56px);
+  --ring-out:calc(2*(var(--pad) + var(--disc)/2 - var(--frame-gap)));
   position:relative;height:100vh;overflow:hidden;isolation:isolate;
   display:grid;grid-template-columns:minmax(0,1fr);align-content:center;
   padding:0 var(--pad);
@@ -159,30 +168,39 @@ html[data-bg="dark"] .rail-word{color:rgba(241,240,234,.6)}
 
 .hero-art{position:absolute;inset:0;z-index:1;pointer-events:none}
 .hero-field{position:absolute;inset:0;width:100%;height:100%;opacity:.9}
-.sun{
-  /* disc centre sits at 77vw; at full growth it stays clear of the header and the viewport edges */
-  position:absolute;right:6vw;top:50%;width:34vw;height:34vw;border-radius:50%;
-  background:var(--orange);transform:translateY(-50%) scale(1);
-  will-change:transform;z-index:2;
+.hero-figure{
+  position:absolute;right:var(--pad);top:50%;width:var(--disc);height:var(--disc);
+  transform:translateY(-50%);z-index:2;pointer-events:none;
 }
-.ring{position:absolute;border-radius:50%;border:1px solid rgba(20,20,18,.18);z-index:1}
-.ring-a{right:-3vw;top:50%;width:52vw;height:52vw;transform:translateY(-50%)}
-.ring-b{right:6vw;top:50%;width:34vw;height:34vw;transform:translateY(-50%);border-color:rgba(241,240,234,.4)}
-/* AB. and the caption stay above the disc */
-.monogram{z-index:3;
-  position:absolute;left:77%;top:50%;transform:translate(-50%,-50%);
-  font-size:9vw;font-weight:900;letter-spacing:-.06em;color:var(--ink);line-height:1;
+.sun{
+  position:absolute;inset:0;border-radius:50%;background:var(--orange);
+  transform:scale(1);will-change:transform;z-index:2;
+}
+.ring{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;border:1px solid rgba(20,20,18,.16);z-index:1}
+.ring-a{width:var(--ring-out);height:var(--ring-out)}
+.ring-b{width:calc(var(--disc)*1.12);height:calc(var(--disc)*1.12);border-color:rgba(20,20,18,.09)}
+/* AB. holds the disc centre until the portrait arrives */
+.monogram{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;
+  font-size:calc(var(--disc)*.26);font-weight:900;letter-spacing:-.06em;color:var(--ink);line-height:1;
 }
 .monogram span{color:var(--on-dark)}
-.art-note{
-  /* sits just left of the disc, level with it, so figure and copy read as one block */
-  position:absolute;right:47vw;top:50%;transform:translateY(-50%);text-align:left;z-index:3;opacity:0;
-  display:flex;flex-direction:column;gap:8px;width:26vw;max-width:380px;
+/* the second hero's copy: same family, weight and tracking as the opening title,
+   sized to its own column so it fills the left side instead of floating in it */
+.hero-note{
+  position:absolute;left:var(--pad);top:0;bottom:0;
+  right:calc(var(--pad) + var(--disc) + var(--hero-gap));
+  display:flex;flex-direction:column;justify-content:center;align-items:flex-start;
+  gap:0;z-index:3;opacity:0;pointer-events:none;
+  container-type:inline-size;
 }
-.art-note .note-eyebrow{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
-.art-note .note-line{margin:0;font-size:15px;line-height:1.45;font-weight:500;color:var(--ink)}
-.art-note .note-focus{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:rgba(20,20,18,.7);margin-top:6px}
-.art-note strong{font-size:13px;font-weight:700;line-height:1.35}
+.note-eyebrow{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.note-title{
+  margin-top:22px;
+  font-size:clamp(28px,9.4cqw,112px);font-weight:900;line-height:.92;letter-spacing:-.045em;color:var(--ink);
+}
+.note-title span{display:block}
+.note-line{margin-top:clamp(20px,2.6vh,34px);font-size:clamp(15px,1.15vw,18px);line-height:1.6;color:var(--muted);max-width:44ch}
 .arc-text{
   position:absolute;left:50%;bottom:1vh;transform:translateX(-50%);
   width:120vw;height:22vh;overflow:visible;
@@ -384,15 +402,26 @@ html[data-bg="dark"] .rail-word{color:rgba(241,240,234,.6)}
   .hero-copy{max-width:100%;margin-top:0}
   .hero-art{opacity:1}
   .hero-field{opacity:.5}
-  .sun{width:62vw;height:62vw;right:6vw;top:auto;bottom:4vh}
+  .hero-stage{--disc:min(62vw,52svh)}
   .monogram{display:none}
   .hero-sub{font-size:15px;max-width:34ch}
   .hero-actions{gap:16px;flex-wrap:wrap;margin-top:30px}
   .magnetic{padding:15px 24px;font-size:13px}
   .ghost-link{font-size:13px}
-  .art-note{display:none}
-  .ring-a{width:120vw;height:120vw}
-  .ring-b{display:none}
+  /* the second hero stacks on a phone: the copy sits under the paragraph, the disc under the copy,
+     so the portrait is never left on its own with no words beside it */
+  .hero-figure{position:relative;right:auto;top:auto;transform:none;margin:6vh auto 0}
+  .hero-note{
+    position:relative;left:auto;right:auto;top:auto;bottom:auto;
+    opacity:1!important;margin-top:7vh;
+  }
+  .note-title{font-size:clamp(28px,10.2cqw,54px);margin-top:14px}
+  /* the hero eyebrow is still on screen just above, so the note does not repeat it */
+  .note-eyebrow{display:none}
+  .note-line{margin-top:0}
+  /* the paragraph above already says this line on a phone */
+  .note-line{display:none}
+  .ring-a,.ring-b{display:none}
   .arc-text{display:none}
   .cover-grid{grid-template-columns:1fr;gap:26px}
   .cover-title{font-size:clamp(34px,9vw,64px)}
@@ -549,8 +578,8 @@ main > section{position:relative;z-index:1}
    No pinning below 900px: sticky stages give the same held-scene feel
    without the layout cost, and every move is transform/opacity only. */
 @media (max-width:900px){
-  .hero{min-height:132vh;min-height:132svh}
-  .hero-stage{position:sticky;top:0;height:100vh;height:100svh}
+  .hero{min-height:0}
+  .hero-stage{position:relative;top:auto;height:auto;min-height:100svh;display:block;align-content:normal;padding:12vh var(--pad) 10vh}
   .cover{min-height:0}
   .cover-stage{position:relative;top:auto;height:auto;min-height:0;align-content:start;padding:15vh var(--pad) 11vh}
   .approach{min-height:0}
@@ -821,7 +850,6 @@ html[data-bg="orange"] .nav-cta{color:var(--ink)!important}
   .nav-btn{display:none}
   .card-art{position:relative;container-type:inline-size;height:auto!important;aspect-ratio:1.34/1}
   .study{font-size:1.42cqw}
-  .sun{top:auto;bottom:8vh;right:7vw;width:44vw;height:44vw;background:none;transform:none!important}
   .hero .ring-a,.phil-ring{display:none}
   body{padding-bottom:0}
   .closing{padding-bottom:96px}
@@ -853,18 +881,15 @@ html[data-bg="orange"] .nav-cta{color:var(--ink)!important}
 
 /* portrait: takes the monogram's place inside the orange circle as AB leaves */
 .portrait{
-  /* lives inside the orange disc, anchored to its centre at half its diameter */
-  /* 46% of the disc, but never wider than 450px so a 900px asset is never upscaled on a 2x screen */
-  position:absolute;left:calc(50% - min(23%, 225px));top:calc(50% - min(23%, 225px));
-  width:min(46%, 450px);height:min(46%, 450px);
+  /* the figure fills most of the disc and stands on its bottom edge, so the portrait
+     reads as the disc's subject instead of a stamp floating in a lot of orange */
+  position:absolute;left:6%;bottom:2%;width:88%;height:88%;
   opacity:0;pointer-events:none;
 }
-.portrait img{width:100%;height:100%;object-fit:contain;display:block}
+.portrait img{width:100%;height:100%;object-fit:contain;object-position:bottom center;display:block}
 @media (max-width:900px){
-  /* phones: the disc is only a corner arc, so the photo carries its own circle */
-  .portrait{left:0;top:0;width:100%;height:100%;opacity:1!important;
-    background:var(--orange);border-radius:50%;overflow:hidden;display:grid;place-items:center}
-  .portrait img{width:88%;height:88%}
+  /* phones: the portrait is the disc's content from the start, there is no monogram hand-off */
+  .portrait{opacity:1!important}
 }
 
 /* ---------- dark / light theme ---------- */

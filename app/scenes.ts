@@ -158,7 +158,7 @@ export function initScenes(root: HTMLElement) {
     const sun = q("#sun");
     const mono = q(".monogram");
     const portrait = q("#portrait");
-    const note = q(".art-note");
+    const note = q(".hero-note");
     const art = q(".hero-art");
     const sub = q(".hero-sub");
     const acts = q(".hero-actions");
@@ -185,13 +185,15 @@ export function initScenes(root: HTMLElement) {
       },
     });
     tl.to([eyebrow, sub, acts, cue], { opacity: 0, y: -40, duration: 0.5, ease: "power2.in" }, 0)
-      .to(heroChars, { yPercent: -70, opacity: 0, duration: 0.7, stagger: 0.012, ease: "power2.in" }, 0.02)
+      .to(heroChars, { yPercent: -70, opacity: 0, duration: 0.5, stagger: 0.006, ease: "power2.in" }, 0)
       .to(arcText, { opacity: 0, duration: 0.3 }, 0)
-      .to(sun, { scale: 1.25, duration: 0.75, ease: E.dive }, 0.34)
+      .to(sun, { scale: 1.06, duration: 0.75, ease: E.dive }, 0.25)
       .to(art, { rotate: 0, duration: 1 }, 0.18)
-      .to(mono, { scale: 1.3, opacity: 0, duration: 0.34, ease: "power2.in" }, 0.44)
-      .fromTo(portrait, { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.34, ease: "power2.out" }, 0.78)
-      .fromTo(note, { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 0.78);
+      .to(mono, { scale: 1.18, opacity: 0, duration: 0.3, ease: "power2.in" }, 0.34)
+      .fromTo(portrait, { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1, duration: 0.4, ease: "power2.out" }, 0.45)
+      // the second hero copy arrives once the opening title has cleared, then holds
+      .fromTo(note, { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.38, ease: "power2.out" }, 0.6)
+      .to({}, { duration: 0.27 });
 
     // mouse parallax on the art layer
     const px = gsap.quickTo(art, "xPercent", { duration: 0.9, ease: "power3.out" });
@@ -430,7 +432,6 @@ export function initScenes(root: HTMLElement) {
     // hero: title rises on load, art drifts and scales as the stage holds
     if (hero && heroStage) {
       const art = q(".hero-art");
-      const copy = q(".hero-copy");
       const cue = q(".scroll-cue");
       if (heroChars.length) {
         gsap.set(heroChars, { yPercent: 80, opacity: 0 });
@@ -449,14 +450,6 @@ export function initScenes(root: HTMLElement) {
           scale: 1.1,
           ease: "none",
           scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: 0.5, invalidateOnRefresh: true },
-        });
-      }
-      if (copy) {
-        gsap.to(copy, {
-          yPercent: -20,
-          opacity: 0.1,
-          ease: "none",
-          scrollTrigger: { trigger: hero, start: "top top", end: "70% top", scrub: 0.5 },
         });
       }
       if (cue) {

@@ -99,21 +99,25 @@ export default function Portfolio() {
 
             <div className="hero-art" aria-hidden="true">
               <canvas className="hero-field" data-art="hero" />
+            </div>
+
+            <div className="hero-note">
+              <p className="note-eyebrow">{h.eyebrow}</p>
+              <h2 className="note-title">
+                <span>{h.focus.lines[0]}</span>
+                <span>{h.focus.lines[1]}</span>
+              </h2>
+              <p className="note-line">{h.note}</p>
+            </div>
+
+            <div className="hero-figure" aria-hidden="true">
+              <div className="ring ring-a" />
+              <div className="ring ring-b" />
               <div className="sun" id="sun">
+                <div className="monogram">AB<span>.</span></div>
                 <div className="portrait" id="portrait">
                   <img src="/portrait.webp" alt="" width="900" height="900" decoding="async" />
                 </div>
-              </div>
-              <div className="ring ring-a" />
-              <div className="ring ring-b" />
-              <div className="monogram">AB<span>.</span></div>
-              <div className="art-note">
-                <span className="note-eyebrow">{h.eyebrow}</span>
-                <p className="note-line">{h.note}</p>
-                <span className="note-focus">{h.focus.label}</span>
-                <strong>
-                  {h.focus.lines[0]}<br />{h.focus.lines[1]}
-                </strong>
               </div>
             </div>
 
