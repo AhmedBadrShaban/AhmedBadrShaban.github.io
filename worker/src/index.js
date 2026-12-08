@@ -183,14 +183,28 @@ async function ask(env, systemPrompt, messages) {
   return { error: retryable ? "busy" : "upstream" };
 }
 
-async function askGemini(env, model, systemPrompt, messages) {
+async function askGemini(env, model, systemPrompt, messages, opts = {}) {
   const base = env.GEMINI_BASE_URL || GEMINI_DEFAULT_BASE;
   const url = `${base}/v1beta/models/${model}:generateContent`;
+  const budget = opts.maxTokens || int(env.MAX_OUTPUT_TOKENS, 1024);
 
   const contents = messages.map((m) => ({
     role: m.role === "model" ? "model" : "user",
     parts: [{ text: m.text }],
   }));
+
+  const generationConfig = {
+    temperature: 0.4,
+    topP: 0.95,
+    maxOutputTokens: budget,
+  };
+  // Gemini 3.x Flash spends "thinking" tokens out of maxOutputTokens. With thinking
+  // on, a 512 budget left about 190 visible characters and cut answers mid-sentence.
+  // "minimal" measured thoughts=0 with finish=STOP on gemini-3.5-flash-lite; a model
+  // that rejects the field at all is retried without it below.
+  if (!opts.noThinking) {
+    generationConfig.thinkingConfig = { thinkingLevel: env.THINKING_LEVEL || "minimal" };
+  }
 
   let res;
   try {
@@ -203,11 +217,7 @@ async function askGemini(env, model, systemPrompt, messages) {
       body: JSON.stringify({
         system_instruction: { parts: [{ text: systemPrompt }] },
         contents,
-        generationConfig: {
-          temperature: 0.4,
-          topP: 0.95,
-          maxOutputTokens: 512,
-        },
+        generationConfig,
       }),
       signal: AbortSignal.timeout(LIMITS.upstreamTimeoutMs),
     });
@@ -215,14 +225,49 @@ async function askGemini(env, model, systemPrompt, messages) {
     return { error: "network" };
   }
 
+  if (res.status === 400 && !opts.noThinking) {
+    // A model that will not take thinkingConfig: one retry without it.
+    return askGemini(env, model, systemPrompt, messages, { ...opts, noThinking: true });
+  }
   if (res.status === 429) return { error: "busy" };
   if (res.status >= 500) return { error: "unavailable" };
   if (!res.ok) return { error: "upstream", status: res.status };
 
   const data = await res.json().catch(() => null);
-  const text = extractGeminiText(data);
+  const cand = data?.candidates?.[0];
+  const finish = cand?.finishReason;
+  let text = extractGeminiText(data);
   if (!text) return { error: "empty" };
-  return { reply: text, model };
+
+  // A clipped answer is not an answer: retry once with twice the room, and if it
+  // still runs out, hand back whole sentences rather than half of one.
+  if (finish === "MAX_TOKENS") {
+    if (!opts.noRetry) {
+      const retry = await askGemini(env, model, systemPrompt, messages, {
+        maxTokens: Math.min(budget * 2, 4096),
+        noRetry: true,
+      });
+      if (!retry.error && retry.finish !== "MAX_TOKENS") return retry;
+    }
+    text = lastSentence(text);
+  }
+
+  console.log(
+    JSON.stringify({
+      model,
+      finish,
+      chars: text.length,
+      thoughts: data?.usageMetadata?.thoughtsTokenCount ?? 0,
+      out: data?.usageMetadata?.candidatesTokenCount ?? 0,
+    })
+  );
+
+  return { reply: text, model, finish };
+}
+
+function lastSentence(text) {
+  const m = text.match(/[\s\S]*[.!?](?=\s|$)/);
+  return (m ? m[0] : text).trim();
 }
 
 function extractGeminiText(data) {
