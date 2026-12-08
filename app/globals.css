@@ -897,6 +897,15 @@ html[data-theme="dark"]{
   --line:rgba(241,240,234,.18);
   --dark:#0A0A08;
 }
+/* paper chapters: the decorative rings and the resting step titles were drawn in dark ink,
+   which disappears on the dark paper, so they get a light ink value there */
+html[data-theme="dark"] .ring{border-color:rgba(241,240,234,.2)}
+html[data-theme="dark"] .ring-b{border-color:rgba(241,240,234,.12)}
+html[data-theme="dark"] .phil-ring{stroke:rgba(241,240,234,.2)}
+html[data-theme="dark"] .phil-step h3{color:rgba(241,240,234,.34)}
+html[data-theme="dark"] .phil-step.is-active h3{color:var(--ink)}
+html[data-theme="dark"] .phil-step.is-past h3{color:rgba(241,240,234,.52)}
+
 /* orange chapters keep dark type in both themes */
 html[data-theme="dark"] .cover,
 html[data-theme="dark"] .skills,

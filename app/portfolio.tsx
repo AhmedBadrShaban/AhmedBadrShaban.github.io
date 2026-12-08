@@ -7,6 +7,7 @@ import { mountArt } from "./art";
 import Study from "./studies";
 import Link from "next/link";
 import { SoundControl, useSound } from "./sound";
+import { ThemeControl } from "./theme";
 
 export default function Portfolio() {
   const root = useRef<HTMLDivElement>(null);
@@ -56,6 +57,7 @@ export default function Portfolio() {
           </Link>
         </nav>
         <SoundControl />
+        <ThemeControl />
       </header>
 
       <Link className="fab" href="/contact" onClick={start} aria-label="Contact Ahmed">
