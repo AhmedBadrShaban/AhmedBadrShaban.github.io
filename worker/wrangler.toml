@@ -17,6 +17,10 @@ PROVIDER = "gemini"
 MODEL = "gemini-3.6-flash"
 FALLBACK_MODEL = "gemini-3.5-flash-lite"
 ALLOWED_ORIGINS = "https://ahmedbadrshaban.github.io"
+# Visible answer budget, and how much the model may "think" before answering.
+# Thinking tokens come out of the same budget, so keep this minimal.
+MAX_OUTPUT_TOKENS = "1024"
+THINKING_LEVEL = "minimal"
 PER_IP_LIMIT = "6"
 DAILY_CAP = "150"
 
