@@ -213,7 +213,7 @@ export default function Portfolio() {
                 <p className="eyebrow">{w.eyebrow}</p>
                 <h2>{w.title}<em>.</em></h2>
               </div>
-              <p className="work-aside">{w.aside}<br /><span className="work-note">Interface studies, recreated. Not client screenshots.</span></p>
+              <p className="work-aside">{w.aside}</p>
             </div>
 
             <div className="work-gallery" id="workGallery" tabIndex={0} role="region" aria-label="Selected work gallery. Use left and right arrow keys, drag, or the arrow buttons.">

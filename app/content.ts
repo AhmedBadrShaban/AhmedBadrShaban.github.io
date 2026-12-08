@@ -52,7 +52,7 @@ export const site = {
     eyebrow: "Selected work",
     title: "Work in practice",
     aside:
-      "Professional engagements and one independent freelance build. Every interface shown is a study recreated for this page in its own art direction, not a screenshot of a client system.",
+      "Client work and independent builds. Interfaces recreated here as concept studies.",
     projects: [
       {
         art: "art-a",
@@ -186,7 +186,7 @@ export const content = {
     workTitle: "Work in",
     workEmphasis: "practice.",
     workAside:
-      "Professional engagements and one independent freelance project. Visuals are conceptual illustrations, not product screenshots.",
+      "Client work and independent builds. Interfaces recreated here as concept studies.",
     work: [
       {
         kind: "Professional engagement",

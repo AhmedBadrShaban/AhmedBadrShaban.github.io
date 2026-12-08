@@ -551,7 +551,6 @@ html[data-bg="dark"] .rail-word{color:rgba(241,240,234,.6)}
   padding:4px 9px;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;
   color:var(--muted);
 }
-.work-note{color:var(--muted);letter-spacing:.06em;text-transform:none;font-size:10.5px}
 @media (max-width:900px){
   .card-art{height:30vh}
   .s-main{grid-template-columns:1.2fr 1fr}
