@@ -879,7 +879,7 @@ html[data-bg="orange"] .nav-cta{color:var(--ink)!important}
   /* the figure fills most of the disc and stands on its bottom edge, so the portrait
      reads as the disc's subject instead of a stamp floating in a lot of orange */
   position:absolute;left:6%;bottom:2%;width:88%;height:88%;
-  opacity:0;pointer-events:none;
+  pointer-events:none;
 }
 .portrait img{width:100%;height:100%;object-fit:contain;object-position:bottom center;display:block}
 @media (max-width:900px){
