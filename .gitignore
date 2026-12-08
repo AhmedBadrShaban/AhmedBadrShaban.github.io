@@ -2,3 +2,7 @@ node_modules/
 .next/
 out/
 *.tsbuildinfo
+
+# worker local secrets and wrangler state
+worker/.dev.vars
+worker/.wrangler/

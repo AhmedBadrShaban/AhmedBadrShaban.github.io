@@ -1,0 +1,31 @@
+name = "ahmed-portfolio-chat"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+# knowledge.md is imported as text by src/index.js
+[[rules]]
+type = "Text"
+globs = ["**/*.md"]
+fallthrough = true
+
+[vars]
+PROVIDER = "gemini"
+# 3.8 Flash is the strongest free-tier Flash model, but it answered 503 UNAVAILABLE
+# during the build on 2026-12-08. 3.6 Flash is the working primary; switch MODEL
+# back to gemini-3.8-flash when it is healthy. The worker retries the fallback on
+# any 429 or 5xx.
+MODEL = "gemini-3.6-flash"
+FALLBACK_MODEL = "gemini-3.5-flash-lite"
+ALLOWED_ORIGINS = "https://ahmedbadrshaban.github.io"
+PER_IP_LIMIT = "6"
+DAILY_CAP = "150"
+
+# Rate-limit counters. Create once with:
+#   npx wrangler kv namespace create RATE_KV
+# then paste the returned id here.
+[[kv_namespaces]]
+binding = "RATE_KV"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"
+
+[observability]
+enabled = true
