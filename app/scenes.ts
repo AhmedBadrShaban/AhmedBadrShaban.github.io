@@ -186,7 +186,7 @@ export function initScenes(root: HTMLElement) {
     tl.to([eyebrow, sub, acts, cue], { opacity: 0, y: -40, duration: 0.5, ease: "power2.in" }, 0)
       .to(heroChars, { yPercent: -70, opacity: 0, duration: 0.7, stagger: 0.012, ease: "power2.in" }, 0.02)
       .to(arcText, { opacity: 0, duration: 0.3 }, 0)
-      .to(sun, { scale: 2.6, duration: 0.75, ease: E.dive }, 0.34)
+      .to(sun, { scale: 1.42, duration: 0.75, ease: E.dive }, 0.34)
       .to(art, { rotate: 0, duration: 1 }, 0.18)
       .to(mono, { scale: 1.3, opacity: 0, duration: 0.34, ease: "power2.in" }, 0.44)
       .fromTo(portrait, { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.34, ease: "power2.out" }, 0.78);
