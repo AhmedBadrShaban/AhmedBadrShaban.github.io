@@ -951,3 +951,13 @@ html[data-theme="dark"] .theme-btn .ico-sun{display:none}
 /* header items that sit over the orange disc switch to ink for as long as they overlap it */
 .nav a.on-disc,.sound.on-disc,.theme.on-disc{color:var(--ink-fixed)}
 .nav a.nav-cta.on-disc{color:var(--ink-fixed)!important}
+
+/* ---------- chat widget: keep it clear of the bottom Contact bar ---------- */
+/* at <=900px the Contact button becomes a full-width 60px bar along the bottom,
+   so the launcher and its panel ride above it instead of sitting on the label */
+@media (max-width:900px){
+  html .acw-root{bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+}
+@media (max-width:520px){
+  html .acw-panel{bottom:calc(144px + env(safe-area-inset-bottom,0px));max-height:calc(100dvh - 200px)}
+}

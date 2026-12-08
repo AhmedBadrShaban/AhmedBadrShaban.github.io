@@ -5,7 +5,7 @@ import { dirname, join, resolve, sep } from "node:path";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const output = join(root, "out");
-const entries = ["index.html", "index.txt", "404.html", "_next", "contact", "audio", "fonts", "Ahmed_Badr_Shaaban.pdf", "favicon.svg", "portrait.webp"];
+const entries = ["index.html", "index.txt", "404.html", "_next", "contact", "audio", "fonts", "Ahmed_Badr_Shaaban.pdf", "favicon.svg", "portrait.webp", "chat-widget.js", "chat-widget.css"];
 
 if (!existsSync(join(output, "index.html"))) {
   throw new Error("Build output is missing. Run npm run build first.");

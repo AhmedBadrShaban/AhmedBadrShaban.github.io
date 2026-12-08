@@ -20,6 +20,15 @@ export default function RootLayout({
     <html lang="en">
       <body>
         <AudioProvider>{children}</AudioProvider>
+
+        {/* portfolio chat: the Worker holds the key, the browser never sees it */}
+        <link rel="stylesheet" href="/chat-widget.css" />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `window.AHMED_CHAT_CONFIG={endpoint:"https://ahmed-portfolio-chat.ahmedbadr417.workers.dev/chat"};`,
+          }}
+        />
+        <script src="/chat-widget.js" defer />
       </body>
     </html>
   );
