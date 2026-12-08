@@ -27,7 +27,9 @@ html[dir="rtl"] .approach-line{line-height:1.18}
 
 /* fixed chrome mirrors */
 html[dir="rtl"] .rail{left:auto;right:2.2vw}
-html[dir="rtl"] .fab{left:auto;right:16px}
+/* the contact button mirrors only where it is a round button; at 900px and below it is
+   a full-width bar, which needs left:0/right:0 from globals.css */
+@media (min-width:901px){html[dir="rtl"] .fab{left:auto;right:16px}}
 html[dir="rtl"] .acw-root{right:auto;left:24px}
 
 /* header */
@@ -66,9 +68,8 @@ html[dir="rtl"] .lang{font-family:Satoshi,"Helvetica Neue",Arial,sans-serif;dire
   html[dir="rtl"] .row-place{text-align:right}
 }
 
-/* narrow screens: the Arabic header needs the room the three text links take */
+/* narrow screens: the section links get their own line under the mark (globals.css) */
 @media (max-width:640px){
-  html[dir="rtl"] .nav a:not(.nav-cta){display:none}
   html[dir="rtl"] .nav-cta{white-space:nowrap}
 }
 
@@ -88,6 +89,9 @@ html[dir="rtl"] .acw-user{border-bottom-right-radius:14px;border-bottom-left-rad
 html[dir="rtl"] .acw-panel{right:auto;left:0}
 html[dir="rtl"] .acw-root{font-family:Tajawal,Satoshi,"Helvetica Neue",Arial,sans-serif}
 
-/* the Arabic date range is longer than 14ch: give it room instead of wrapping mid-date */
-html[dir="rtl"] .row{grid-template-columns:24ch minmax(0,1fr) 16ch}
-html[dir="rtl"] .row-date{white-space:nowrap}
+/* the Arabic date range is longer than 14ch: give it room instead of wrapping mid-date.
+   Desktop only: below 901px the rows are a single column and this must not win over it. */
+@media (min-width:901px){
+  html[dir="rtl"] .row{grid-template-columns:24ch minmax(0,1fr) 16ch}
+  html[dir="rtl"] .row-date{white-space:nowrap}
+}

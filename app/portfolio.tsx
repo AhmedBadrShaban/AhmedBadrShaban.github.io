@@ -18,6 +18,7 @@ type Labels = {
   next: string;
   parts: string;
   linkedinTpl: string;
+  contactShort: string;
 };
 
 const enLabels: Labels = {
@@ -29,6 +30,7 @@ const enLabels: Labels = {
   next: "Next project",
   parts: "The parts that never make it into a screenshot",
   linkedinTpl: "{place} on LinkedIn, opens in a new tab",
+  contactShort: "Contact",
 };
 
 type Props = {
@@ -109,7 +111,7 @@ export default function Portfolio({
           <rect x="3" y="5.5" width="18" height="13" rx="2.5" fill="none" stroke="currentColor" strokeWidth="1.9" />
           <path d="m4 7.5 8 6 8-6" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
-        <span>Contact</span>
+        <span>{labels.contactShort}</span>
       </Link>
 
       <aside className="rail" aria-hidden="true">

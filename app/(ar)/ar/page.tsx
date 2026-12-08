@@ -10,6 +10,7 @@ const arLabels = {
   next: "المشروع التالي",
   parts: "الأجزاء التي لا تظهر في صورة",
   linkedinTpl: "{place} على LinkedIn، يُفتح في تبويب جديد",
+  contactShort: "تواصل",
 };
 
 export default function HomeAr() {
