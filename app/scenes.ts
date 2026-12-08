@@ -172,6 +172,7 @@ export function initScenes(root: HTMLElement) {
     const mono = q(".monogram");
     const portrait = q("#portrait");
     const note = q(".hero-note");
+    const copy = q(".hero-copy");
     const art = q(".hero-art");
     const sub = q(".hero-sub");
     const acts = q(".hero-actions");
@@ -195,18 +196,28 @@ export function initScenes(root: HTMLElement) {
       scrollTrigger: {
         trigger: hero, start: "top top", end: "+=190%", pin: heroStage, pinSpacing: true,
         anticipatePin: 1, scrub: 0.6, invalidateOnRefresh: true,
+        // the load-in intro and the scroll timeline write the same properties. Once the
+        // scroll owns the stage the intro has to stop, or it keeps forcing the opening
+        // block back to full opacity on top of the second hero's copy.
+        onUpdate: (self) => {
+          if (self.progress > 0.001 && intro.progress() < 1) intro.progress(1).kill();
+        },
       },
     });
-    tl.to([eyebrow, sub, acts, cue], { opacity: 0, y: -40, duration: 0.5, ease: "power2.in" }, 0)
-      .to(heroChars, { yPercent: -70, opacity: 0, duration: 0.5, stagger: 0.006, ease: "power2.in" }, 0)
+    // the opening block is fully gone by 0.55; the second hero's copy does not start
+    // until 0.72, so the two are never on screen together
+    tl.to([eyebrow, sub, acts, cue], { opacity: 0, y: -40, duration: 0.42, ease: "power2.in" }, 0)
+      .to(heroChars, { yPercent: -70, opacity: 0, duration: 0.42, stagger: 0.005, ease: "power2.in" }, 0)
+      // one tween on the whole block, so the opening hero is invisible by 0.62 whatever
+      // any individual element is doing
+      .to(copy, { opacity: 0, duration: 0.12, ease: "power1.in" }, 0.5)
       .to(arcText, { opacity: 0, duration: 0.3 }, 0)
       .to(sun, { scale: 1.06, duration: 0.75, ease: E.dive }, 0.25)
       .to(art, { rotate: 0, duration: 1 }, 0.18)
       .to(mono, { scale: 1.18, opacity: 0, duration: 0.3, ease: "power2.in" }, 0.34)
       .fromTo(portrait, { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1, duration: 0.4, ease: "power2.out" }, 0.45)
-      // the second hero copy arrives once the opening title has cleared, then holds
-      .fromTo(note, { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.38, ease: "power2.out" }, 0.6)
-      .to({}, { duration: 0.27 });
+      .fromTo(note, { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 0.72)
+      .to({}, { duration: 0.33 });
 
     // mouse parallax on the art layer
     const px = gsap.quickTo(art, "xPercent", { duration: 0.9, ease: "power3.out" });
