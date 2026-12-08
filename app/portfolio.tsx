@@ -272,7 +272,20 @@ export default function Portfolio() {
               <article className="row" data-reveal key={row.title}>
                 <span className="row-date">{row.date}</span>
                 <div className="row-main"><h3>{row.title}</h3><p>{row.text}</p></div>
-                <span className="row-place">{row.place}</span>
+                {row.href ? (
+                  <a
+                    className="row-place row-place-link"
+                    href={row.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${row.place} on LinkedIn, opens in a new tab`}
+                  >
+                    {row.place}
+                    <i aria-hidden="true">↗</i>
+                  </a>
+                ) : (
+                  <span className="row-place">{row.place}</span>
+                )}
               </article>
             ))}
           </div>

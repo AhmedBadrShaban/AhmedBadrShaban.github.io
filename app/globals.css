@@ -348,6 +348,11 @@ html[data-bg="dark"] .rail-word{color:rgba(241,240,234,.6)}
 .row-main h3{font-size:22px;font-weight:900;letter-spacing:-.02em}
 .row-main p{font-size:14.5px;line-height:1.6;color:var(--muted);margin-top:8px;max-width:56ch}
 .row-place{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:right;padding-top:6px}
+.row-place-link{text-decoration:none;transition:color .25s var(--ease)}
+.row-place-link i{font-style:normal;display:inline-block;margin-left:.3em;opacity:0;transform:translate(-2px,1px);transition:opacity .25s var(--ease),transform .25s var(--ease)}
+.row-place-link:hover,.row-place-link:focus-visible{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.row-place-link:hover i,.row-place-link:focus-visible i{opacity:.65;transform:none}
+.row-place-link:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
 
 /* ---------- 07 skills (orange field) ---------- */
 .skills{
