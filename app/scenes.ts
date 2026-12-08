@@ -85,15 +85,27 @@ export function initScenes(root: HTMLElement) {
     const label = cursor.querySelector<HTMLElement>(".c-label");
     const xTo = gsap.quickTo(cursor, "x", { duration: 0.32, ease: "power3.out" });
     const yTo = gsap.quickTo(cursor, "y", { duration: 0.32, ease: "power3.out" });
+    /* the ring follows the pointer, but it steps aside when the pointer rests,
+       so it never parks itself on a line of copy */
+    let idle = 0;
+    const live = () => {
+      cursor.classList.add("is-live");
+      window.clearTimeout(idle);
+      idle = window.setTimeout(() => {
+        if (!cursor.classList.contains("is-active")) cursor.classList.remove("is-live");
+      }, 1100);
+    };
     const move = (e: PointerEvent) => {
       xTo(e.clientX);
       yTo(e.clientY);
       if (dot) gsap.set(dot, { x: 0, y: 0 });
+      live();
     };
     const over = (e: PointerEvent) => {
       const t = (e.target as HTMLElement)?.closest?.("[data-cursor]");
       if (t) {
         cursor.classList.add("is-active");
+        cursor.classList.add("is-live");
         if (label) label.textContent = t.getAttribute("data-cursor") || "";
       } else {
         cursor.classList.remove("is-active");
@@ -102,6 +114,7 @@ export function initScenes(root: HTMLElement) {
     window.addEventListener("pointermove", move, { passive: true });
     window.addEventListener("pointerover", over, { passive: true });
     ctx.kills.push(() => {
+      window.clearTimeout(idle);
       window.removeEventListener("pointermove", move);
       window.removeEventListener("pointerover", over);
     });
