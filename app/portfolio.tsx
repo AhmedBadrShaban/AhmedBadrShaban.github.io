@@ -7,7 +7,6 @@ import { mountArt } from "./art";
 import Study from "./studies";
 import Link from "next/link";
 import { SoundControl, useSound } from "./sound";
-import { ThemeControl } from "./theme";
 
 export default function Portfolio() {
   const root = useRef<HTMLDivElement>(null);
@@ -56,7 +55,6 @@ export default function Portfolio() {
             {site.navCta.label} <i>↗</i>
           </Link>
         </nav>
-        <ThemeControl />
         <SoundControl />
       </header>
 
