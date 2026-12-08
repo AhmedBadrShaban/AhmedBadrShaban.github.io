@@ -759,7 +759,7 @@ html[data-bg="dark"] .sound{color:var(--on-dark)}
 
 /* ---------- fixed contact button ---------- */
 .fab{
-  position:fixed;right:24px;bottom:24px;z-index:60;display:flex;align-items:center;gap:10px;
+  position:fixed;left:max(calc(2.2vw + 46px),var(--pad));right:auto;bottom:24px;z-index:60;display:flex;align-items:center;gap:10px;
   padding:0 20px 0 16px;height:52px;border-radius:30px;background:var(--ink);color:var(--paper);
   font-size:13px;font-weight:700;letter-spacing:.02em;box-shadow:0 12px 34px rgba(20,20,18,.3);
   opacity:0;transform:translateY(24px) scale(.9);pointer-events:none;
@@ -956,8 +956,8 @@ html[data-theme="dark"] .theme-btn .ico-sun{display:none}
 /* at <=900px the Contact button becomes a full-width 60px bar along the bottom,
    so the launcher and its panel ride above it instead of sitting on the label */
 @media (max-width:900px){
-  html .acw-root{bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+  html .acw-root{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 }
 @media (max-width:520px){
-  html .acw-panel{bottom:calc(144px + env(safe-area-inset-bottom,0px));max-height:calc(100dvh - 200px)}
+  html .acw-panel{bottom:calc(152px + env(safe-area-inset-bottom,0px));max-height:calc(100dvh - 208px)}
 }
