@@ -360,7 +360,7 @@ export default function Portfolio({
                 <i className="fact-line" aria-hidden="true" />
                 <em className="fact-label">{fact.label}</em>
                 <strong {...("count" in fact && fact.count ? { "data-count": fact.count } : {})}>
-                  <b>{fact.value}</b>
+                  <b dir={/^[\x20-\x7E]+$/.test(fact.value) ? "ltr" : undefined}>{fact.value}</b>
                 </strong>
                 <span>{fact.text}</span>
               </div>

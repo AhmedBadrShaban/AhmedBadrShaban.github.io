@@ -87,3 +87,7 @@ html[dir="rtl"] .acw-user{border-bottom-right-radius:14px;border-bottom-left-rad
 /* the panel opens away from the launcher, so it needs the opposite anchor in RTL */
 html[dir="rtl"] .acw-panel{right:auto;left:0}
 html[dir="rtl"] .acw-root{font-family:Tajawal,Satoshi,"Helvetica Neue",Arial,sans-serif}
+
+/* the Arabic date range is longer than 14ch: give it room instead of wrapping mid-date */
+html[dir="rtl"] .row{grid-template-columns:24ch minmax(0,1fr) 16ch}
+html[dir="rtl"] .row-date{white-space:nowrap}
