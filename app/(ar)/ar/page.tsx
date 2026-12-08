@@ -20,6 +20,7 @@ export default function HomeAr() {
       contactHref="/contact"
       altHref="/"
       altLabel="English"
+      altShort="EN"
       altLang="en"
     />
   );

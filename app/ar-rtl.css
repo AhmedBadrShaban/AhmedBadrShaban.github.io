@@ -71,3 +71,19 @@ html[dir="rtl"] .lang{font-family:Satoshi,"Helvetica Neue",Arial,sans-serif;dire
   html[dir="rtl"] .nav a:not(.nav-cta){display:none}
   html[dir="rtl"] .nav-cta{white-space:nowrap}
 }
+
+/* contact page */
+html[dir="rtl"] .c-back{margin-left:0;margin-right:auto}
+html[dir="rtl"] .c-lead h1{line-height:1.2;font-size:clamp(30px,3.4vw,50px);text-wrap:balance}
+html[dir="rtl"] .c-field i{margin-right:0;margin-left:8px}
+html[dir="rtl"] .c-theme span{margin-right:0;margin-left:8px}
+html[dir="rtl"] .c-submit i{display:inline-block;transform:scaleX(-1)}
+html[dir="rtl"] .c-top .lang{font-family:Satoshi,sans-serif}
+
+/* chat widget on the Arabic page */
+html[dir="rtl"] .acw-bot{border-bottom-left-radius:14px;border-bottom-right-radius:4px}
+html[dir="rtl"] .acw-user{border-bottom-right-radius:14px;border-bottom-left-radius:4px}
+
+/* the panel opens away from the launcher, so it needs the opposite anchor in RTL */
+html[dir="rtl"] .acw-panel{right:auto;left:0}
+html[dir="rtl"] .acw-root{font-family:Tajawal,Satoshi,"Helvetica Neue",Arial,sans-serif}

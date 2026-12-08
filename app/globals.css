@@ -976,7 +976,10 @@ html[data-theme="dark"] .theme-btn .ico-sun{display:none}
 html[data-bg="dark"] .lang{color:rgba(241,240,234,.72);border-color:var(--line-dark)}
 html[data-bg="dark"] .lang:hover{color:var(--on-dark);border-color:var(--on-dark)}
 
+.lang-short{display:none}
 @media (max-width:640px){
-  .lang{padding:4px 8px;font-size:11px}
+  .lang{padding:4px 9px;font-size:11px}
+  .lang-full{display:none}
+  .lang-short{display:inline}
   .nav{gap:14px}
 }

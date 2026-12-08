@@ -5,24 +5,56 @@
   if (window.__acwLoaded) return;
   window.__acwLoaded = true;
 
-  var cfg = Object.assign(
-    {
-      endpoint: "", // set to your Worker URL, e.g. https://ahmed-portfolio-chat.xxx.workers.dev/chat
-      whatsapp: "https://wa.me/201100486283",
-      email: "ahmedbadrr417@gmail.com",
-      title: "Ask about Ahmed",
-      subtitle: "Answers from his CV and this site",
-      greeting:
-        "Hi. I can answer questions about Ahmed's work, projects and stack. What would you like to know?",
-      suggestions: [
-        "What has he built?",
-        "Which stack does he work in?",
-        "Is he available for a project?",
-      ],
-      maxHistory: 8,
-    },
-    window.AHMED_CHAT_CONFIG || {}
-  );
+  // The widget speaks the language of the page it sits on.
+  var isAr = /^ar/i.test(document.documentElement.lang || "");
+
+  var SHARED = {
+    endpoint: "", // set to your Worker URL, e.g. https://ahmed-portfolio-chat.xxx.workers.dev/chat
+    whatsapp: "https://wa.me/201100486283",
+    email: "ahmedbadrr417@gmail.com",
+    maxHistory: 8,
+  };
+
+  var EN = {
+    title: "Ask about Ahmed",
+    subtitle: "Answers from his CV and this site",
+    greeting:
+      "Hi. I can answer questions about Ahmed's work, projects and stack. What would you like to know?",
+    suggestions: [
+      "What has he built?",
+      "Which stack does he work in?",
+      "Is he available for a project?",
+    ],
+    ask: "Ask about Ahmed",
+    close: "Close chat",
+    placeholder: "Ask a question",
+    send: "Send",
+    offline: "The chat is not connected yet. Reach Ahmed on WhatsApp or by email.",
+    handoff: "Talk to Ahmed:",
+    whatsappLabel: "WhatsApp Ahmed",
+    emailLabel: "Email Ahmed",
+  };
+
+  var AR = {
+    title: "اسأل عن أحمد",
+    subtitle: "إجابات من سيرته ومن هذا الموقع",
+    greeting: "أهلًا. أستطيع الإجابة عن عمل أحمد ومشاريعه وأدواته. تحب تسأل عن إيه؟",
+    suggestions: [
+      "إيه اللي بناه؟",
+      "بيشتغل بأي أدوات؟",
+      "متاح لمشروع؟",
+    ],
+    ask: "اسأل عن أحمد",
+    close: "إغلاق المحادثة",
+    placeholder: "اكتب سؤالك",
+    send: "إرسال",
+    offline: "المحادثة غير متصلة بعد. تقدر تكلم أحمد على واتساب أو بالبريد.",
+    handoff: "تواصل مع أحمد:",
+    whatsappLabel: "واتساب أحمد",
+    emailLabel: "بريد أحمد",
+  };
+
+  var cfg = Object.assign({}, SHARED, isAr ? AR : EN, window.AHMED_CHAT_CONFIG || {});
 
   var history = [];
   var busy = false;
@@ -56,7 +88,7 @@
     var root = document.createElement("div");
     root.className = "acw-root";
     root.innerHTML =
-      '<button class="acw-launcher" type="button" aria-expanded="false" aria-controls="acw-panel" aria-label="Ask about Ahmed">' +
+      '<button class="acw-launcher" type="button" aria-expanded="false" aria-controls="acw-panel" aria-label="' + esc(cfg.ask) + '">' +
       '<span class="acw-launcher-icon">' +
       svgChat() +
       "</span>" +
@@ -74,7 +106,7 @@
       esc(cfg.subtitle) +
       "</p>" +
       "</div>" +
-      '<button class="acw-close" type="button" aria-label="Close chat">' +
+      '<button class="acw-close" type="button" aria-label="' + esc(cfg.close) + '">' +
       svgClose() +
       "</button>" +
       "</header>" +
@@ -82,13 +114,13 @@
       '<div class="acw-chips"></div>' +
       '<form class="acw-composer">' +
       '<label class="acw-sr" for="acw-input">Your question</label>' +
-      '<textarea id="acw-input" class="acw-input" rows="1" maxlength="500" placeholder="Ask a question" autocomplete="off"></textarea>' +
-      '<button class="acw-send" type="submit" aria-label="Send">' +
+      '<textarea id="acw-input" class="acw-input" rows="1" maxlength="500" placeholder="' + esc(cfg.placeholder) + '" autocomplete="off"></textarea>' +
+      '<button class="acw-send" type="submit" aria-label="' + esc(cfg.send) + '">' +
       svgSend() +
       "</button>" +
       "</form>" +
       '<div class="acw-foot">' +
-      '<span>Talk to Ahmed:</span>' +
+      '<span>' + esc(cfg.handoff) + '</span>' +
       '<a href="' +
       esc(cfg.whatsapp) +
       '" target="_blank" rel="noopener">WhatsApp</a>' +
@@ -143,7 +175,7 @@
     el.panel.hidden = false;
     el.root.classList.add("is-open");
     el.launcher.setAttribute("aria-expanded", "true");
-    el.launcher.setAttribute("aria-label", "Close chat");
+    el.launcher.setAttribute("aria-label", cfg.close);
     if (window.matchMedia("(min-width: 521px)").matches) el.input.focus();
   }
 
@@ -152,7 +184,7 @@
     el.panel.hidden = true;
     el.root.classList.remove("is-open");
     el.launcher.setAttribute("aria-expanded", "false");
-    el.launcher.setAttribute("aria-label", "Ask about Ahmed");
+    el.launcher.setAttribute("aria-label", cfg.ask);
     el.launcher.focus();
   }
 
@@ -192,10 +224,10 @@
     wrap.innerHTML =
       '<a href="' +
       esc(cfg.whatsapp) +
-      '" target="_blank" rel="noopener">WhatsApp Ahmed</a>' +
+      '" target="_blank" rel="noopener">' + esc(cfg.whatsappLabel) + '</a>' +
       '<a href="mailto:' +
       esc(cfg.email) +
-      '">Email Ahmed</a>';
+      '">' + esc(cfg.emailLabel) + '</a>';
     el.log.appendChild(wrap);
     el.log.scrollTop = el.log.scrollHeight;
   }
@@ -215,7 +247,7 @@
     var text = String(raw || "").trim();
     if (!text || busy) return;
     if (!cfg.endpoint) {
-      addBubble("bot", "The chat is not connected yet. Reach Ahmed on WhatsApp or by email.");
+      addBubble("bot", cfg.offline);
       return;
     }
 

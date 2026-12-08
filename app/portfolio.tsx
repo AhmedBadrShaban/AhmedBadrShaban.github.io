@@ -37,6 +37,7 @@ type Props = {
   contactHref?: string;
   altHref?: string;
   altLabel?: string;
+  altShort?: string;
   altLang?: string;
 };
 
@@ -46,6 +47,7 @@ export default function Portfolio({
   contactHref = "/contact",
   altHref = "/ar/",
   altLabel = "العربية",
+  altShort = "ع",
   altLang = "ar",
 }: Props = {}) {
   const root = useRef<HTMLDivElement>(null);
@@ -94,8 +96,9 @@ export default function Portfolio({
             {copy.navCta.label} <i>↗</i>
           </Link>
         </nav>
-        <Link className="lang" href={altHref} hrefLang={altLang} lang={altLang} onClick={start}>
-          {altLabel}
+        <Link className="lang" href={altHref} hrefLang={altLang} lang={altLang} onClick={start} aria-label={altLabel}>
+          <span className="lang-full">{altLabel}</span>
+          <span className="lang-short" aria-hidden="true">{altShort}</span>
         </Link>
         <SoundControl />
         <ThemeControl />
