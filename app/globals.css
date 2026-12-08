@@ -977,9 +977,15 @@ html[data-bg="dark"] .lang{color:rgba(241,240,234,.72);border-color:var(--line-d
 html[data-bg="dark"] .lang:hover{color:var(--on-dark);border-color:var(--on-dark)}
 
 .lang-short{display:none}
+/* a latin value inside an RTL page must not be reordered by bidi */
+.c-val{direction:ltr;unicode-bidi:isolate}
 @media (max-width:640px){
   .lang{padding:4px 9px;font-size:11px}
   .lang-full{display:none}
   .lang-short{display:inline}
-  .nav{gap:14px}
+  /* one row, nothing wrapping: the hero already links to the work section */
+  .topbar{gap:10px}
+  .nav{gap:10px}
+  .nav a:not(.nav-cta){display:none}
+  .nav-cta{white-space:nowrap}
 }

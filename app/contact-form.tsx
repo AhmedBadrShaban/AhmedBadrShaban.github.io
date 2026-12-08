@@ -156,8 +156,8 @@ export default function ContactForm({
             {t.h1a}<br />{t.h1b}<em>.</em>
           </h1>
           <ul className="c-links">
-            <li><span>{t.labelEmail}</span><a href={`mailto:${cl.email}`}>{cl.email}</a></li>
-            <li><span>{t.labelWhatsapp}</span><a href={cl.whatsapp} target="_blank" rel="noreferrer">{cl.phoneLabel}</a></li>
+            <li><span>{t.labelEmail}</span><a className="c-val" dir="ltr" href={`mailto:${cl.email}`}>{cl.email}</a></li>
+            <li><span>{t.labelWhatsapp}</span><a className="c-val" dir="ltr" href={cl.whatsapp} target="_blank" rel="noreferrer">{cl.phoneLabel}</a></li>
             <li><span>{t.labelBasedIn}</span><b>{cl.location}</b></li>
             <li><span>{t.labelElsewhere}</span><div className="c-else"><a href={cl.linkedin} target="_blank" rel="noreferrer">LinkedIn</a><a href={cl.github} target="_blank" rel="noreferrer">GitHub</a></div></li>
           </ul>
