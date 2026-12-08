@@ -60,7 +60,7 @@ export default function Portfolio() {
         <ThemeControl />
       </header>
 
-      <Link className="fab" href="/contact" onClick={start} aria-label="Contact Ahmed">
+      <Link className="fab" href="/contact" onClick={start} aria-label="Contact Ahmed" title="Contact Ahmed">
         <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
           <rect x="3" y="5.5" width="18" height="13" rx="2.5" fill="none" stroke="currentColor" strokeWidth="1.9" />
           <path d="m4 7.5 8 6 8-6" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />

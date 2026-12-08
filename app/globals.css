@@ -759,20 +759,22 @@ html[data-bg="dark"] .sound{color:var(--on-dark)}
 
 /* ---------- fixed contact button ---------- */
 .fab{
-  position:fixed;left:24px;right:auto;bottom:24px;z-index:60;display:flex;align-items:center;gap:10px;
-  padding:0 20px 0 16px;height:52px;border-radius:30px;background:var(--ink);color:var(--paper);
-  font-size:13px;font-weight:700;letter-spacing:.02em;box-shadow:0 12px 34px rgba(20,20,18,.3);
+  position:fixed;left:16px;right:auto;bottom:24px;z-index:60;display:flex;align-items:center;justify-content:center;gap:0;
+  padding:0;width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--paper);
+  font-size:13px;font-weight:700;letter-spacing:.02em;box-shadow:0 12px 30px rgba(20,20,18,.28);
   opacity:0;transform:translateY(24px) scale(.9);pointer-events:none;
   transition:opacity .5s var(--ease),transform .6s var(--ease),background .25s,color .25s;
 }
 html.fab-on .fab{opacity:1;transform:none;pointer-events:auto}
-.fab::after{content:"";position:absolute;inset:-5px;border-radius:34px;border:1.5px solid var(--orange);opacity:0;animation:fabpulse 3.4s ease-out infinite 1.5s}
+@media (min-width:901px){.fab span{display:none}}
+.fab::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1.5px solid var(--orange);opacity:0;animation:fabpulse 3.4s ease-out infinite 1.5s}
 @keyframes fabpulse{0%{transform:scale(.96);opacity:.7}70%,100%{transform:scale(1.14);opacity:0}}
 .fab svg{animation:fabnudge 4.2s ease-in-out infinite}
 @keyframes fabnudge{0%,86%,100%{transform:none}90%{transform:rotate(-12deg) translateY(-1px)}95%{transform:rotate(9deg)}}
 .fab:hover{background:var(--orange);color:var(--ink)}
 .fab:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
 html[data-bg="dark"] .fab{background:var(--on-dark);color:var(--ink-fixed)}
+html[data-bg="dark"] .fab:hover{background:var(--orange);color:var(--ink)}
 html[data-bg="orange"] .fab{background:var(--ink-fixed);color:var(--on-dark)}
 @media (max-width:900px){
   .fab{right:14px;bottom:16px;width:52px;padding:0;justify-content:center}
