@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import { site } from "./content";
 import "./globals.css";
+import { AudioProvider } from "./sound";
 
 export const metadata: Metadata = {
-  title: "Ahmed Badr Shaaban — Frontend Engineer",
-  description:
-    "The portfolio of Ahmed Badr Shaaban, a frontend engineer crafting clear, considered digital experiences.",
+  title: site.meta.title,
+  description: site.meta.description,
   icons: {
     icon: [{ url: "/favicon.svg?v=1", type: "image/svg+xml" }],
   },
@@ -17,7 +18,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <AudioProvider>{children}</AudioProvider>
+      </body>
     </html>
   );
 }
