@@ -5,7 +5,7 @@ export function personSchema(description: string) {
     "@context": "https://schema.org",
     "@type": "Person",
     name: "Ahmed Badr Shaaban",
-    alternateName: ["Ahmed Badr", "أحمد بدر شعبان", "أحمد بدر", "احمد بدر"],
+    alternateName: ["Ahmed Badr", "أحمد بدر", "احمد بدر", "أحمد بدر شعبان"],
     jobTitle: "Frontend Engineer",
     description,
     url: "https://ahmedbadrshaban.github.io/",

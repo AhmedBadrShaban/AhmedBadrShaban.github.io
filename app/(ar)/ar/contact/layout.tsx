@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "تواصل مع أحمد بدر شعبان — مطوّر برمجة وويب، Angular",
+  title: "تواصل مع أحمد بدر — مطوّر ويب، Angular",
   description:
-    "ابدأ مشروعًا مع أحمد بدر شعبان، مهندس برمجة ومطوّر ويب في القاهرة يعمل بـ Angular. احكِ له عن المنتج، والبيانات التي يحملها، والوقت المتاح.",
+    "ابدأ مشروعًا مع أحمد بدر، مطوّر برمجة في القاهرة يعمل بـ Angular. احكِ له عن المنتج، والبيانات التي يحملها، والوقت المتاح.",
   alternates: {
     canonical: "/ar/contact/",
     languages: { en: "/contact/", ar: "/ar/contact/", "x-default": "/contact/" },
